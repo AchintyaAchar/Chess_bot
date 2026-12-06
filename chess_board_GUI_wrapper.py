@@ -259,8 +259,10 @@ class Chess_GUI_wrapper:
         if self.player_first:
                 # Intended to play e5 as Black after White has moved.
                 if self.board_state.turn == ch.BLACK:
-                    self.computer_move_var = self.board_state.parse_san('e5')
-                    
+                    try:
+                        self.computer_move_var = self.board_state.parse_san('e5')
+                    except:
+                         pass
                     
         else:
             # After one second at the configured frame rate, choose e4.
